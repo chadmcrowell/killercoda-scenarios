@@ -1,6 +1,6 @@
 Upgrade the kubelet to the latest patch version of the Kubernetes minor release this node is running, and verify that the kubelet has been upgraded.
 
-For example, a node running kubelet v1.37.3 would be upgraded to the newest v1.37.x release.
+For example, a node running kubelet v1.37.1 would be upgraded to the newest v1.37.x release.
 
 **HINT:** We use the apt package manager to install packages in Ubuntu
 
