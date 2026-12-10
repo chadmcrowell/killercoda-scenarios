@@ -54,6 +54,8 @@ spec:
     - apiGroups: ["*"]
       resources: ["*"]
       verbs: ["*"]
+      namespaces: ["*"]
+      clusterScope: true
 ```
 
 **Cleanup**

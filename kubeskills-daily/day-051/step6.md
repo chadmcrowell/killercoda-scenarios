@@ -17,6 +17,7 @@ spec:
     - apiGroups: [""]
       resources: ["pods"]
       verbs: ["list", "get"]
+      namespaces: ["*"]
     subjects:
     - kind: User
       user:

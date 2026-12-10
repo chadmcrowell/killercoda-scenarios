@@ -48,6 +48,8 @@ spec:
     - apiGroups: ["*"]
       resources: ["*"]
       verbs: ["*"]
+      namespaces: ["*"]
+      clusterScope: true
 ```
 
 Monitor throttling:

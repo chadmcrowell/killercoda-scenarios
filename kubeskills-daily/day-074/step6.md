@@ -6,17 +6,18 @@ ETCD_POD=$(kubectl get pods -n kube-system -l component=etcd -o jsonpath='{.item
 
 if [ -n "$ETCD_POD" ]; then
   # Backup etcd
-  kubectl exec -n kube-system $ETCD_POD -- sh -c \
-    "ETCDCTL_API=3 etcdctl \
+  # the etcd image has no shell, so call the tools directly
+  # /var/lib/etcd is mounted from the node, so the snapshot is saved there
+  kubectl exec -n kube-system $ETCD_POD -- etcdctl \
     --endpoints=https://127.0.0.1:2379 \
     --cacert=/etc/kubernetes/pki/etcd/ca.crt \
     --cert=/etc/kubernetes/pki/etcd/server.crt \
     --key=/etc/kubernetes/pki/etcd/server.key \
-    snapshot save /tmp/etcd-backup.db"
+    snapshot save /var/lib/etcd/etcd-backup.db
 
   # Verify backup (etcd 3.6+ moved snapshot status from etcdctl to etcdutl)
-  kubectl exec -n kube-system $ETCD_POD -- sh -c \
-    "etcdutl --write-out=table snapshot status /tmp/etcd-backup.db"
+  kubectl exec -n kube-system $ETCD_POD -- \
+    etcdutl --write-out=table snapshot status /var/lib/etcd/etcd-backup.db
 else
   echo "etcd pod not accessible"
   echo "In production: Use managed backup solution"

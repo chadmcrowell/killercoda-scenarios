@@ -17,6 +17,7 @@ spec:
     - apiGroups: [""]
       resources: ["configmaps"]
       verbs: ["list", "get"]
+      namespaces: ["*"]
     subjects:
     - kind: ServiceAccount
       serviceAccount:

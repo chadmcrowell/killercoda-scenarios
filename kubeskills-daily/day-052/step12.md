@@ -7,7 +7,7 @@ cat << 'EOF'
 systemctl stop kube-apiserver
 
 # 2. Restore snapshot
-ETCDCTL_API=3 etcdctl snapshot restore etcd-backup.db \
+etcdutl snapshot restore etcd-backup.db \
   --data-dir=/var/lib/etcd-restored \
   --name=etcd-0 \
   --initial-cluster=etcd-0=https://127.0.0.1:2380 \

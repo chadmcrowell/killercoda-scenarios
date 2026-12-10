@@ -8,7 +8,8 @@ done
 wait
 
 ETCD_POD=$(kubectl get pods -n kube-system -l component=etcd -o jsonpath='{.items[0].metadata.name}')
-kubectl exec -n kube-system $ETCD_POD -- sh -c 'du -sh /var/lib/etcd'
+# the etcd image has no shell or utilities, so check the data directory from the node instead
+du -sh /var/lib/etcd
 ```{{exec}}
 
 Large numbers of objects increase etcd disk usage.
