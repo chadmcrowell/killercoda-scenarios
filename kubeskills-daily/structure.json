@@ -621,6 +621,281 @@
       "path": "day-124",
       "title": "Day 124 - Control Plane Certificate Expiration - Cascading Failures",
       "description": "In this lab you will work through a cluster experiencing certificate expiration failures that are causing control plane communication errors. You will inspect the certificates used by each control plane component, identify which are expired or about to expire, and execute the renewal process to restore full cluster functionality."
+    },
+    {
+      "path": "day-125",
+      "title": "Day 125 - RBAC Misconfiguration - Fixing Permission Escalation",
+      "description": "A development team has reported that their app-runner service account seems to have more access than expected. Your job is to investigate the RBAC configuration, identify the misconfigured binding that grants excessive privileges, and remediate it by replacing it with a properly scoped role and binding. This scenario tests your ability to audit and fix real-world RBAC permission escalation."
+    },
+    {
+      "path": "day-126",
+      "title": "Day 126 - Node Disk Pressure - Diagnosing and Resolving Eviction Events",
+      "description": "A node in your cluster has entered a DiskPressure condition after a logging workload consumed all available ephemeral storage. Several pods have been evicted and new deployments cannot schedule. You must diagnose the disk pressure condition, identify the runaway workload consuming disk, clean up the space, and configure proper ephemeral storage limits to prevent recurrence."
+    },
+    {
+      "path": "day-127",
+      "title": "Day 127 - Stuck Terminating Pods - Finalizers and Safe Force Delete",
+      "description": "Three pods in your cluster are stuck in Terminating state and blocking downstream operations. Each pod is stuck for a different reason involving finalizers, a failed node, or a hanging preStop hook. You must diagnose each scenario, understand why the pod is not completing termination, and apply the appropriate remediation without causing data corruption or service disruption."
+    },
+    {
+      "path": "day-128",
+      "title": "Day 128 - etcd Backup and Restore - Full Cluster Recovery Practice",
+      "description": "Your task is to perform a complete etcd backup and restore cycle to demonstrate cluster disaster recovery readiness. First you will create a snapshot of the running etcd cluster, then simulate data loss by deleting several critical workloads, and finally restore the cluster state from your snapshot. This is the exact procedure tested in the CKA certification exam."
+    },
+    {
+      "path": "day-129",
+      "title": "Day 129 - Sidecar and Init Container Failures - Multi-Container Pod Debugging",
+      "description": "Three multi-container pods are experiencing different failure modes related to their init and sidecar container configurations. You must diagnose each pod individually by examining container-level status and logs, identify whether the failure is in an init container, a sidecar, or a resource contention issue, and apply the correct fix to get each pod running healthy."
+    },
+    {
+      "path": "day-130",
+      "title": "Day 130 - PersistentVolume Reclaim Policies - Data Lifecycle Management",
+      "description": "You will work with three PersistentVolumes each configured with a different reclaim policy and observe exactly what happens to the storage and data when the associated PVCs are deleted. You will also practice manually reclaiming a Retained volume and configure a new StorageClass with the correct reclaim policy for a production database workload."
+    },
+    {
+      "path": "day-131",
+      "title": "Day 131 - Kubernetes Version Upgrades - Safe Control Plane Upgrade Procedure",
+      "description": "Your cluster needs to be upgraded from its current version to the next minor version using kubeadm. Before you can safely upgrade you must identify and remediate deprecated API versions in use by existing workloads. Then you will follow the correct upgrade sequence: upgrading kubeadm first, running the upgrade plan, upgrading the control plane, and finally draining and upgrading the worker node."
+    },
+    {
+      "path": "day-132",
+      "title": "Day 132 - Network Policy Misconfiguration - Unintended Traffic Blocking",
+      "description": "In this lab you will investigate a broken microservices application where a Network Policy is blocking legitimate internal traffic. You will analyze the policy rules, identify the misconfiguration in the pod selectors and port definitions, and fix the policy to restore communication between the frontend and backend pods."
+    },
+    {
+      "path": "day-133",
+      "title": "Day 133 - RBAC Misconfiguration - Privilege Escalation Through Overly Permissive Roles",
+      "description": "In this lab you will audit an existing RBAC configuration where a developer service account has been accidentally granted cluster-wide admin permissions through a misconfigured ClusterRoleBinding. You will identify the overly permissive role, remove the dangerous binding, and create a properly scoped Role and RoleBinding that follows the principle of least privilege."
+    },
+    {
+      "path": "day-134",
+      "title": "Day 134 - etcd Backup Failure - Disaster Recovery Gone Wrong",
+      "description": "In this lab you will work through a simulated etcd backup and restore scenario. You will identify a broken backup configuration, take a valid snapshot using the correct certificate paths and endpoint, verify the snapshot integrity, and practice the restore procedure that would be used during a real cluster recovery event."
+    },
+    {
+      "path": "day-135",
+      "title": "Day 135 - Missing Resource Requests - Silent Node Starvation",
+      "description": "In this lab you will examine a namespace where multiple deployments are running without resource requests. You will observe how the Kubernetes scheduler places these pods and what happens to node capacity under simulated load. Then you will add appropriate resource requests and limits to bring the workloads under proper capacity management."
+    },
+    {
+      "path": "day-136",
+      "title": "Day 136 - Cluster Autoscaler vs Pod Disruption Budgets - The Scale-Down Deadlock",
+      "description": "In this lab you will diagnose a cluster autoscaler scale-down deadlock caused by conflicting Pod Disruption Budget configurations. You will examine the autoscaler logs to identify which PDB is blocking eviction, understand why the current configuration creates a deadlock, and modify the PDB to allow safe node scale-down while maintaining the required availability guarantees."
+    },
+    {
+      "path": "day-137",
+      "title": "Day 137 - Readiness Probe Misconfiguration - All Pods Removed from Service",
+      "description": "In this lab you will investigate a live service that is returning 503 errors even though all pods show a Running status. You will trace the problem to a readiness probe configured with the wrong HTTP path, understand how failed readiness probes affect the Endpoints object, and fix the probe configuration to restore traffic routing to the healthy pods."
+    },
+    {
+      "path": "day-138",
+      "title": "Day 138 - Node Drain and Cordon - Maintenance Without Chaos",
+      "description": "In this lab you will safely perform node maintenance on a production-like cluster. You will practice the full maintenance workflow including checking running workloads, verifying cluster capacity, cordoning the node, reviewing PDB constraints, draining the node, and finally uncordoning it after the maintenance window is complete."
+    },
+    {
+      "path": "day-139",
+      "title": "Day 139 - Pod Scheduling Failures - NodeSelector and Resource Conflicts",
+      "description": "In this lab you will diagnose a pod that is stuck in Pending state due to conflicting NodeSelector labels and resource requests. You will inspect scheduler events, understand constraint conflicts, and fix the configuration so the pod can be successfully placed on an appropriate node."
+    },
+    {
+      "path": "day-140",
+      "title": "Day 140 - Deployment Rollout Stuck - Progressive Delivery Failures",
+      "description": "In this lab you will diagnose a deployment rollout that has stalled because new pods cannot pass their readiness probe. You will analyze the rollout strategy, inspect pod readiness conditions, and decide whether to fix forward or roll back to restore a fully healthy deployment."
+    },
+    {
+      "path": "day-141",
+      "title": "Day 141 - RBAC Misconfigurations - Privilege Escalation and Audit Risks",
+      "description": "In this lab you will audit an existing cluster for RBAC misconfigurations, identify service accounts with excessive permissions, and create replacement Roles that follow the principle of least privilege. You will verify that the application still functions correctly with the reduced permission set."
+    },
+    {
+      "path": "day-142",
+      "title": "Day 142 - PersistentVolume Reclaim Policy - Data Loss on PVC Delete",
+      "description": "In this lab you will observe the behavior of PersistentVolumes under different reclaim policies by creating volumes, writing data, and then deleting PVCs. You will experience the data loss caused by Delete policy and learn to configure Retain policy to protect important storage."
+    },
+    {
+      "path": "day-143",
+      "title": "Day 143 - Kubernetes Certificate Rotation - Expiration Without Warning",
+      "description": "In this lab you will inspect the current state of cluster certificates using kubeadm tooling, identify certificates that are close to expiration, and practice the renewal process. You will also verify that renewed certificates are correctly loaded by the relevant cluster components."
+    },
+    {
+      "path": "day-144",
+      "title": "Day 144 - Kubernetes Audit Logging - Capturing Security Evidence",
+      "description": "In this lab you will write a Kubernetes audit policy, enable it on the API server, and then perform test operations to verify that the right events are captured in the audit log. You will practice reading and filtering audit log entries to trace specific actions back to specific users."
+    },
+    {
+      "path": "day-145",
+      "title": "Day 145 - Multi-Tenancy Isolation - Namespace Boundaries and Escape Vectors",
+      "description": "In this lab you will test the isolation boundaries between two tenant namespaces by attempting cross-namespace communication, checking resource sharing behavior, and evaluating whether existing controls provide meaningful separation. You will then implement network policies and resource quotas to enforce proper multi-tenant isolation."
+    },
+    {
+      "path": "day-146",
+      "title": "Day 146 - Service Account Least Privilege Audit and Remediation",
+      "description": "In this lab you will audit service account role bindings across multiple namespaces to identify over-privileged workloads. You will then create correctly scoped roles and update the bindings so each workload only has access to the specific resources it needs. The goal is to practice the principle of least privilege in a realistic multi-workload environment."
+    },
+    {
+      "path": "day-147",
+      "title": "Day 147 - PodDisruptionBudget Deadlock Diagnosis and Resolution",
+      "description": "In this lab you will diagnose a cluster where node drain operations are hanging because of incorrectly configured PodDisruptionBudgets. You will examine the budgets across multiple namespaces, identify the misconfiguration causing the deadlock, and then correct the budgets so maintenance can proceed while maintaining genuine availability protection. The lab reinforces how PDB math interacts with replica counts and drain behavior."
+    },
+    {
+      "path": "day-148",
+      "title": "Day 148 - Image Tag Immutability and Pull Policy Misconfiguration",
+      "description": "In this lab you will observe the failure modes introduced by using the latest image tag across a set of deployments. You will see how rolling updates and rollbacks behave unpredictably with mutable tags, then implement an immutable tagging strategy using specific version tags and image digests. The lab teaches you to reason about image identity and pull behavior in a realistic deployment context."
+    },
+    {
+      "path": "day-149",
+      "title": "Day 149 - Network Policy Egress Controls - Locking Down Outbound Pod Traffic",
+      "description": "In this lab you will audit the egress behavior of workloads running in a namespace that has no outbound network restrictions. You will determine what external connections each workload legitimately needs, then write and apply egress network policies that allow only those connections. The lab emphasizes the importance of allowing DNS egress as a baseline and blocking access to sensitive endpoints like the cloud metadata service."
+    },
+    {
+      "path": "day-150",
+      "title": "Day 150 - Pod IP Address Exhaustion - Diagnosing and Recovering Cluster Network Capacity",
+      "description": "In this lab you will diagnose a cluster where new pods are stuck in Pending state even though nodes have available CPU and memory. You will trace the issue to pod IP address exhaustion, identify the contributing factors including leaked allocations and undersized node subnets, and implement cleanup procedures to restore scheduling. The lab teaches you to think about network capacity as a first-class scheduling constraint alongside compute resources."
+    },
+    {
+      "path": "day-151",
+      "title": "Day 151 - Service Mesh Sidecar Proxy Misconfiguration Diagnosis",
+      "description": "In this lab you will diagnose a set of applications that broke after a service mesh was enabled on their namespace. You will examine proxy logs, compare traffic behavior before and after injection, and identify the specific misconfigurations causing connection failures. The lab covers port exclusion, startup ordering, and how to correctly configure proxy bypass for traffic types that should not be intercepted."
+    },
+    {
+      "path": "day-152",
+      "title": "Day 152 - Graceful Pod Shutdown - SIGTERM Handling and Termination Grace Period Tuning",
+      "description": "In this lab you will observe the impact of missing graceful shutdown handling on a set of applications that drop in-flight requests during rolling updates and pod termination. You will configure pre-stop hooks and adjust termination grace periods to give applications time to complete active work, and you will verify that requests are no longer dropped when pods are terminated. The lab teaches the full lifecycle of pod termination and how each phase affects running connections."
+    },
+    {
+      "path": "day-153",
+      "title": "Day 153 - RBAC Misconfigurations - Accidental Privilege Escalation",
+      "description": "A developer ServiceAccount named app-deployer in the staging namespace has been accidentally granted wildcard permissions via a ClusterRoleBinding. Your job is to identify the misconfiguration, understand the blast radius, and replace it with a properly scoped Role and RoleBinding that grants only deployment management within the staging namespace."
+    },
+    {
+      "path": "day-154",
+      "title": "Day 154 - Endpoint Slices - When Services Have No Backends",
+      "description": "A production application is returning connection refused errors despite the Deployment showing all pods as Running. Investigation reveals the Service selector does not match the pod labels due to a label naming inconsistency introduced during a refactoring effort. You will trace the problem through endpoint slices and fix the label mismatch to restore traffic flow."
+    },
+    {
+      "path": "day-155",
+      "title": "Day 155 - Node Pressure Eviction - Protecting the Kubelet",
+      "description": "A node in the cluster is showing MemoryPressure condition and the kubelet has begun evicting pods. Your monitoring pod and a batch processing job keep getting terminated even though both declare memory limits. You will investigate the eviction decision process, understand why QoS class matters more than limits during pressure events, and configure pod resources to survive future eviction cycles."
+    },
+    {
+      "path": "day-156",
+      "title": "Day 156 - Persistent Volume Reclaim Policy - The Deleted Volume Problem",
+      "description": "A StatefulSet running a database has been deleted as part of a decommissioning process, but the underlying PersistentVolumes have entered a Released state and contain data that the team needs to recover. Additionally, several other PVs with Delete policy have silently removed their cloud disk backing without notice. You will work through both recovery and prevention scenarios."
+    },
+    {
+      "path": "day-157",
+      "title": "Day 157 - Kubernetes API Deprecations - When Your Manifests Stop Working",
+      "description": "Your organization has just upgraded the cluster from version 1.24 to version 1.28 and several CI pipelines are now failing because manifests reference removed API versions. You will audit the affected manifests, understand the API version migration path for each resource type, and update the manifests to use currently supported API versions while preserving all intended behavior."
+    },
+    {
+      "path": "day-158",
+      "title": "Day 158 - Container Image Caching - Node Pull Latency at Scale",
+      "description": "A deployment rollout is taking over eight minutes to complete because each node is independently pulling a two-gigabyte base image from an external registry with the Always pull policy set. You will change the pull policy, implement a DaemonSet-based image pre-puller, and configure a local registry mirror to eliminate the external pull dependency for future deployments."
+    },
+    {
+      "path": "day-160",
+      "title": "Day 160 - etcd Backup and Recovery - Cluster State at Risk",
+      "description": "In this lab you will practice the full etcd backup and restore workflow on a single-node Kubernetes cluster. You will take a snapshot of the live etcd database, simulate data loss by deleting a namespace and its resources, and then restore the cluster state from the snapshot. This exercise mirrors exactly what CKA candidates must perform under exam conditions."
+    },
+    {
+      "path": "day-161",
+      "title": "Day 161 - Container Runtime Failures - Pods Stuck in Unknown State",
+      "description": "In this lab you will diagnose a node where the container runtime has stopped responding and pods are stuck in Unknown state. You will use node-level debugging tools to identify the root cause, restart the runtime service, and verify that pods recover their correct running state. This scenario tests your ability to move beyond kubectl and into node-level troubleshooting."
+    },
+    {
+      "path": "day-162",
+      "title": "Day 162 - Pod Security Standards - Enforcing Baseline and Restricted Profiles",
+      "description": "In this lab you will progressively apply Pod Security Admission labels to namespaces running a mix of compliant and non-compliant workloads. You will start with warn mode to identify violations, fix the problematic workloads, and then switch to enforce mode to lock down the namespaces. The lab demonstrates the safe path to hardening pod security without outages."
+    },
+    {
+      "path": "day-163",
+      "title": "Day 163 - Deployment Rollout Failures - Pods Refusing to Become Ready",
+      "description": "In this lab you will diagnose a deployment rollout that has stalled because newly deployed pods are failing their readiness probes. You will trace the failure from the deployment status through to the pod events, identify the misconfigured probe endpoint, and then choose between fixing the configuration and rolling back to restore full availability. This is a common CKA and CKAD troubleshooting scenario."
+    },
+    {
+      "path": "day-164",
+      "title": "Day 164 - Persistent Volume Expansion - PVC Resize Pitfalls",
+      "description": "In this lab you will expand a PVC that is attached to a running pod, observe the resize conditions on the PVC object, and verify whether the new capacity is visible inside the container. If the filesystem has not automatically expanded, you will restart the pod and confirm the resize completes. This scenario builds the intuition needed to safely resize volumes in production."
+    },
+    {
+      "path": "day-165",
+      "title": "Day 165 - Network Policy and DNS - Blocking Traffic to CoreDNS",
+      "description": "In this lab you will diagnose a broken application in a namespace that has a deny-all egress network policy. You will confirm that DNS is being blocked, write a targeted network policy that allows DNS traffic to CoreDNS while keeping all other egress blocked, and verify the application recovers. This lab teaches the critical pattern of always pairing deny-all egress with an explicit DNS allow rule."
+    },
+    {
+      "path": "day-166",
+      "title": "Day 166 - Kubelet Eviction Thresholds - Node Pressure and Pod Eviction",
+      "description": "In this lab you will observe kubelet eviction behavior on a node under simulated memory pressure. You will identify which pods are being evicted based on their QoS class, then update resource requests and limits on critical workloads to protect them from eviction. Finally you will configure eviction thresholds in the kubelet configuration to understand how operators tune eviction sensitivity. This scenario mirrors real production incidents where nodes run out of memory."
+    },
+    {
+      "path": "day-167",
+      "title": "Day 167 - etcd Compaction and Defragmentation",
+      "description": "In this lab you will explore a Kubernetes cluster where etcd has grown large due to accumulated revisions. You will learn how to compact old revisions, defragment the database, and check etcd health metrics to understand how to keep etcd performing well over time."
+    },
+    {
+      "path": "day-168",
+      "title": "Day 168 - Pod Priority and Preemption - Workload Eviction in Action",
+      "description": "In this lab you will create multiple PriorityClass objects and deploy workloads at different priority levels. You will fill a node to capacity with low-priority pods and then deploy a high-priority workload to observe how the scheduler triggers preemption and which pods get removed to make room."
+    },
+    {
+      "path": "day-169",
+      "title": "Day 169 - Image Pull Secrets - Diagnosing Registry Authentication Failures",
+      "description": "In this lab you will diagnose and fix several image pull failures in a Kubernetes cluster. You will encounter pods failing due to missing secrets, secrets in wrong namespaces, and malformed credential data. By working through each failure you will build a complete understanding of how registry authentication flows through Kubernetes."
+    },
+    {
+      "path": "day-170",
+      "title": "Day 170 - Kubernetes Garbage Collection - Cleaning Up Orphaned Resources",
+      "description": "In this lab you will explore how Kubernetes garbage collection works by examining owner references on various resources, observing cascading deletion behavior, and identifying orphaned resources that have accumulated in the cluster. You will learn how to clean up these resources safely and how to configure TTL and history limits to prevent future accumulation."
+    },
+    {
+      "path": "day-171",
+      "title": "Day 171 - Cluster Autoscaler Failures - Diagnosing Scaling Blockages",
+      "description": "In this lab you will investigate a cluster where the autoscaler is configured but not responding to pending pods. You will diagnose the reasons autoscaling is blocked, fix the configuration issues, and observe the autoscaler successfully adding capacity to schedule the waiting workloads."
+    },
+    {
+      "path": "day-172",
+      "title": "Day 172 - kube-proxy and Service Networking - Fixing Broken Routing Rules",
+      "description": "In this lab you will investigate a service routing failure caused by a broken kube-proxy configuration on a node. You will examine iptables rules, check kube-proxy logs and health, and fix the configuration to restore service connectivity for pods running on the affected node."
+    },
+    {
+      "path": "day-173",
+      "title": "Day 173 - Control Plane Leader Election - Diagnosing Leadership Instability",
+      "description": "In this lab you will examine the leader election mechanism used by Kubernetes control plane components. You will inspect the Lease objects that track current leaders, simulate a scenario where leadership is unstable, and learn how to tune election parameters and diagnose split-brain conditions in a high-availability control plane."
+    },
+    {
+      "path": "day-174",
+      "title": "Day 174 - etcd Storage Bloat - Compaction and Defragmentation Recovery",
+      "description": "In this lab you will investigate an etcd instance that is approaching its storage quota. You will compact the revision history, defragment the database, and verify that the cluster returns to a healthy write state after clearing any alarms that fired during the storage pressure event."
+    },
+    {
+      "path": "day-175",
+      "title": "Day 175 - Audit Logging - Fixing Blind Spots in Your Audit Policy",
+      "description": "In this lab you will examine a cluster with a broken audit policy and repair it to capture the events required for security compliance. You will review the current policy file, identify the rules that are causing important events to be dropped, and write a corrected policy that captures secret access and exec operations at the appropriate audit level."
+    },
+    {
+      "path": "day-176",
+      "title": "Day 176 - Cluster Autoscaler - Diagnosing Silent Scale-Up Failures",
+      "description": "In this lab you will investigate a Cluster Autoscaler that is not provisioning new nodes despite multiple pods sitting in the Pending state. You will examine the autoscaler logs to identify the specific reason scale-up is being skipped, correct the configuration issue, and verify that the autoscaler successfully triggers node provisioning afterward."
+    },
+    {
+      "path": "day-177",
+      "title": "Day 177 - Pod Priority and Preemption - Controlling Scheduler Eviction Behavior",
+      "description": "In this lab you will observe and then control the preemption behavior of the Kubernetes scheduler. You will create PriorityClass objects for different workload tiers, deploy pods at each priority level to fill cluster capacity, then introduce a high-priority pod and watch the preemption sequence. Finally you will apply pod disruption budgets and observe how they interact with preemption."
+    },
+    {
+      "path": "day-178",
+      "title": "Day 178 - Kubernetes Garbage Collection - Cleaning Up Orphaned and Stale Resources",
+      "description": "In this lab you will audit a cluster for accumulated orphaned and stale resources, understand why they were not automatically cleaned up, and implement configuration changes that will prevent the same accumulation from happening in the future. You will also safely remove the existing backlog of stale objects without disrupting running workloads."
+    },
+    {
+      "path": "day-179",
+      "title": "Day 179 - Network Policy Egress - Implementing Default Deny to Close Security Gaps",
+      "description": "In this lab you will implement a default-deny egress Network Policy for an application namespace and then add the minimum necessary egress exceptions to keep the application functional. You will verify the restrictions are working by attempting connections to unauthorized destinations and confirm that legitimate traffic such as DNS and upstream API calls continues to flow correctly."
+    },
+    {
+      "path": "day-180",
+      "title": "Day 180 - Image Pull Secrets - Diagnosing and Fixing Registry Credential Failures",
+      "description": "In this lab you will diagnose three separate ImagePullBackOff failures each caused by a different credential-related problem. You will identify the root cause for each failure scenario, apply the correct fix, and verify that all pods successfully pull their images and transition to the Running state after the credential issues are resolved."
     }
   ]
 }
