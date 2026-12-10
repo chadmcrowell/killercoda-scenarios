@@ -1,11 +1,18 @@
-Run the command `kubeadm upgrade apply v1.34.2`{{exec}} to upgrade the control plane components to 1.34.2. 
+Store the target version from the upgrade plan in a variable, so you can reuse it in the commands that follow:
 
-Determine why you received the following message: 
+```plain
+TARGET=$(kubeadm upgrade plan | awk '$1 == "kube-apiserver" {print $NF; exit}')
+echo $TARGET
+```{{exec}}
+
+Run the command `kubeadm upgrade apply $TARGET`{{exec}} to upgrade the control plane components to the target version.
+
+Determine why you received a message like the following (your version numbers will differ):
 ```
 Specified version to upgrade to "v1.34.2" is higher than the kubeadm version "v1.34.1". Upgrade kubeadm first using the tool you used to install kubeadm
 ```
 
-Run the appropriate commands to resolve this problem and get your cluster upgraded to 1.34.2.
+Run the appropriate commands to resolve this problem, so that your cluster can be upgraded to the target version.
 
 **HINT:** Check the version of kubeadm. You will realize that you can't upgrade past the current version of kubeadm.
 
@@ -26,8 +33,15 @@ kubeadm version -o json | jq
 ```{{exec}}
 
 ```plain
-# upgrade kubeadm to version 1.34.2
-sudo apt install -y kubeadm=1.34.2-1.1
+# refresh the package index, then list the kubeadm versions available
+sudo apt update
+apt-cache madison kubeadm
+```{{exec}}
+
+```plain
+# upgrade kubeadm to the target version
+# package versions drop the leading "v" and add a package revision (for example 1.34.2-1.1)
+sudo apt install -y kubeadm="${TARGET#v}-*"
 ```{{exec}}
 
 </details>

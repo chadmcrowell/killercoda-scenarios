@@ -14,9 +14,9 @@ if [ -n "$ETCD_POD" ]; then
     --key=/etc/kubernetes/pki/etcd/server.key \
     snapshot save /tmp/etcd-backup.db"
 
-  # Verify backup
+  # Verify backup (etcd 3.6+ moved snapshot status from etcdctl to etcdutl)
   kubectl exec -n kube-system $ETCD_POD -- sh -c \
-    "ETCDCTL_API=3 etcdctl --write-out=table snapshot status /tmp/etcd-backup.db"
+    "etcdutl --write-out=table snapshot status /tmp/etcd-backup.db"
 else
   echo "etcd pod not accessible"
   echo "In production: Use managed backup solution"

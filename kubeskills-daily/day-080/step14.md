@@ -31,7 +31,7 @@ subjects:
   name: high-priority-sa
   namespace: default
 ---
-apiVersion: flowcontrol.apiserver.k8s.io/v1beta3
+apiVersion: flowcontrol.apiserver.k8s.io/v1
 kind: FlowSchema
 metadata:
   name: high-priority-flow

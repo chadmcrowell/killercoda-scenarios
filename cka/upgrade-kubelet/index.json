@@ -1,13 +1,13 @@
 {
     "title": "Upgrade Kubelet",
-    "description": "Use the apt package manager to upgrade kubelet to version 1.34.1",
+    "description": "Use the apt package manager to upgrade kubelet to the latest patch version",
     "details": {
         "intro": {
             "text": "intro.md"
         },
         "steps": [
             {
-                "title": "Upgrade the kubelet to 1.34.1",
+                "title": "Upgrade the kubelet to the latest patch version",
                 "text": "step1.md",
                 "background": "background.sh"
             }

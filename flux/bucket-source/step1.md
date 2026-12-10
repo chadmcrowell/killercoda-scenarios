@@ -19,6 +19,8 @@ $ ls
 filesystem snapshot
 ```
 
-Check the status of your snapshot and write the output to a table using this command
+Check the status of your snapshot and write the output to a table. This uses a second tool, **etcdutl**, which works directly on etcd data files instead of talking to the running etcd server
 
-`etcdctl snapshot status snapshot --write-out=table`
+`etcdutl snapshot status snapshot --write-out=table`
+
+> 🔥TIP🔥: `etcdctl snapshot status` and `etcdctl snapshot restore` were removed in etcd 3.6, which Kubernetes uses from version 1.34. On an older cluster where **etcdutl** is not installed, run the same subcommands with **etcdctl** instead.

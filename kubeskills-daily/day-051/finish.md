@@ -19,7 +19,7 @@ kubectl get --raw /metrics | grep 'apiserver_request_total.*code="5'
 ```
 
 ```yaml
-apiVersion: flowcontrol.apiserver.k8s.io/v1beta3
+apiVersion: flowcontrol.apiserver.k8s.io/v1
 kind: PriorityLevelConfiguration
 metadata:
   name: cicd-priority
@@ -36,7 +36,7 @@ spec:
 ```
 
 ```yaml
-apiVersion: flowcontrol.apiserver.k8s.io/v1beta3
+apiVersion: flowcontrol.apiserver.k8s.io/v1
 kind: FlowSchema
 metadata:
   name: cicd-flows

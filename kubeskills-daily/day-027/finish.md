@@ -15,7 +15,7 @@
 Prioritize CI/CD traffic:
 
 ```yaml
-apiVersion: flowcontrol.apiserver.k8s.io/v1beta3
+apiVersion: flowcontrol.apiserver.k8s.io/v1
 kind: PriorityLevelConfiguration
 metadata:
   name: ci-cd-priority
@@ -30,7 +30,7 @@ spec:
         queueLengthLimit: 50
         handSize: 8
 ---
-apiVersion: flowcontrol.apiserver.k8s.io/v1beta3
+apiVersion: flowcontrol.apiserver.k8s.io/v1
 kind: FlowSchema
 metadata:
   name: ci-cd-flows

@@ -5,9 +5,10 @@
 ### What You Learned
 
 The etcdctl snapshot save command creates a point-in-time backup of all cluster state and requires the etcd endpoint, CA certificate, client certificate, and client key to authenticate
+Snapshot status and restore are run with etcdutl, because etcd 3.6 removed those subcommands from etcdctl
 Snapshot restore does not directly restore to a running cluster but instead creates a new data directory that etcd must be restarted to use
 After a restore you must update the etcd static pod manifest to point to the new data directory and wait for the static pod to restart
-Always verify a snapshot with etcdctl snapshot status before relying on it for disaster recovery
+Always verify a snapshot with etcdutl snapshot status before relying on it for disaster recovery
 In a multi-node etcd cluster all members must be stopped and restored from the same snapshot to avoid split-brain scenarios
 
 ### Why It Matters
