@@ -8,7 +8,7 @@
 
 5. Use this command to run busybox pod and get a shell to it for troubleshooting:
 ```
-kubectl run -it --rm --restart=Never busybox --image=gcr.io/google-containers/busybox sh
+kubectl run -it --rm --restart=Never busybox --image=busybox:1.28 sh
 ```{{exec}}
 
 - From a shell to a pod, see if the pods are listening on the correct port.

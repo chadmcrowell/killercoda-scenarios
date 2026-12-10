@@ -2,7 +2,7 @@
 
 Use this command to run busybox pod and get a shell to it for troubleshooting:
 ```
-kubectl run -it --rm --restart=Never busybox --image=gcr.io/google-containers/busybox sh
+kubectl run -it --rm --restart=Never busybox --image=busybox:1.28 sh
 ```{{exec}}
 
 - From the `busybox` pod, see if the service is responding via its DNS name

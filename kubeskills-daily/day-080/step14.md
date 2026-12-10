@@ -38,7 +38,7 @@ metadata:
 spec:
   distinguisherMethod:
     type: ByUser
-  matchingPrecedence: 1
+  matchingPrecedence: 2
   priorityLevelConfiguration:
     name: workload-high
   rules:
@@ -51,6 +51,8 @@ spec:
     - verbs: ["*"]
       apiGroups: ["*"]
       resources: ["*"]
+      namespaces: ["*"]
+      clusterScope: true
 EOF
 
 cat /tmp/priority-serviceaccount.yaml
