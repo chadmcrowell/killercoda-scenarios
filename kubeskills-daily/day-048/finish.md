@@ -20,7 +20,7 @@ kubectl api-resources | grep -E "beta|alpha"
 ```
 
 ```bash
-./pluto detect-all-in-cluster --target-versions k8s=v1.29.0
+./pluto detect-all-in-cluster --target-versions k8s=v1.37.0
 ```
 
 ```yaml
