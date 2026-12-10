@@ -1,8 +1,8 @@
 Store the target version from the upgrade plan in a variable, so you can reuse it in the commands that follow:
 
 ```plain
-TARGET=$(kubeadm upgrade plan | awk '$1 == "kube-apiserver" {print $NF; exit}')
-echo $TARGET
+TARGET=$(kubeadm upgrade plan 2>/dev/null | awk '$1 == "kube-apiserver" {print $NF; exit}')
+echo "Target version: $TARGET"
 ```{{exec}}
 
 Run the command `kubeadm upgrade apply $TARGET`{{exec}} to upgrade the control plane components to the target version.
