@@ -9,7 +9,7 @@ Run the command `kubeadm upgrade apply $TARGET`{{exec}} to upgrade the control p
 
 Determine why you received a message like the following (your version numbers will differ):
 ```
-Specified version to upgrade to "v1.34.2" is higher than the kubeadm version "v1.34.1". Upgrade kubeadm first using the tool you used to install kubeadm
+Specified version to upgrade to "v1.37.4" is higher than the kubeadm version "v1.37.1". Upgrade kubeadm first using the tool you used to install kubeadm
 ```
 
 Run the appropriate commands to resolve this problem, so that your cluster can be upgraded to the target version.
@@ -40,7 +40,7 @@ apt-cache madison kubeadm
 
 ```plain
 # upgrade kubeadm to the target version
-# package versions drop the leading "v" and add a package revision (for example 1.34.2-1.1)
+# package versions drop the leading "v" and add a package revision (for example 1.37.4-1.1)
 sudo apt install -y kubeadm="${TARGET#v}-*"
 ```{{exec}}
 

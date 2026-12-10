@@ -25,9 +25,9 @@ kubectl get nodes -w
 
 ```text
 NAME           STATUS     ROLES           AGE   VERSION
-controlplane   Ready      control-plane   25m   v1.29.0
-node01         NotReady   <none>          23m   v1.29.0
-node01         Ready      <none>          23m   v1.29.0
+controlplane   Ready      control-plane   25m   v1.37.0
+node01         NotReady   <none>          23m   v1.37.0
+node01         Ready      <none>          23m   v1.37.0
 ```
 
 Press `Ctrl+C` once `node01` returns to `Ready`. Skip to **Final Verification** below.
@@ -156,8 +156,8 @@ kubectl get nodes
 
 ```text
 NAME           STATUS   ROLES           AGE   VERSION
-controlplane   Ready    control-plane   30m   v1.29.0
-node01         Ready    <none>          28m   v1.29.0
+controlplane   Ready    control-plane   30m   v1.37.0
+node01         Ready    <none>          28m   v1.37.0
 ```
 
 Confirm the pending pods from Step 1 are now scheduled:

@@ -31,8 +31,8 @@ kubectl get nodes
 
 ```text
 NAME           STATUS     ROLES           AGE   VERSION
-controlplane   Ready      control-plane   20m   v1.29.0
-node01         NotReady   <none>          18m   v1.29.0
+controlplane   Ready      control-plane   20m   v1.37.0
+node01         NotReady   <none>          18m   v1.37.0
 ```
 
 `node01` has transitioned to `NotReady`. Unlike a crashed VM, the node itself is still running — its containers are still alive — but the API server has lost authenticated communication with the kubelet on that node.

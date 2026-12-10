@@ -4,7 +4,7 @@
 
 ### What You Learned
 
-Kubernetes only supports upgrading one minor version at a time, meaning you cannot jump from version 1.26 directly to 1.28 without passing through 1.27
+Kubernetes only supports upgrading one minor version at a time, meaning you cannot jump from version 1.35 directly to 1.37 without passing through 1.36
 The control plane must always be upgraded before worker nodes because the API server must be at the same or higher version than the kubelet
 Workloads using deprecated API versions that have been removed in the target version will fail to apply after the upgrade, so you must migrate manifests before upgrading
 Kubeadm upgrade plan shows you what the upgrade will do and flags any compatibility issues before you commit to the upgrade

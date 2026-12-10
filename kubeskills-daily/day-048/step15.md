@@ -16,7 +16,7 @@ cat > /tmp/upgrade-plan.md << 'EOF'
 - Control plane can be 1 minor version ahead of nodes
 - Nodes cannot be newer than control plane
 - kubectl can be ±1 minor version from API server
-- Upgrade one minor version at a time (1.26 → 1.27 → 1.28)
+- Upgrade one minor version at a time (1.35 → 1.36 → 1.37)
 
 ## Upgrade Order
 1. Backup cluster state (etcd, configs)

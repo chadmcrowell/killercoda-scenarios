@@ -1,6 +1,6 @@
 Upgrade the kubelet to the latest patch version of the Kubernetes minor release this node is running, and verify that the kubelet has been upgraded.
 
-For example, a node running kubelet v1.34.1 would be upgraded to the newest v1.34.x release.
+For example, a node running kubelet v1.37.3 would be upgraded to the newest v1.37.x release.
 
 **HINT:** We use the apt package manager to install packages in Ubuntu
 
@@ -14,7 +14,7 @@ kubelet --version
 ```{{exec}}
 
 ```bash
-# store the minor version (for example v1.34), because each minor version has its own package repository
+# store the minor version (for example v1.37), because each minor version has its own package repository
 K8S_MINOR=$(kubelet --version | grep -oE 'v[0-9]+\.[0-9]+')
 echo $K8S_MINOR
 ```{{exec}}
