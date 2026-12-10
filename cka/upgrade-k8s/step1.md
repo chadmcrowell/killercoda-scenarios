@@ -3,10 +3,10 @@ Run the appropriate command to check the current version of the API server, cont
 The output should look similar to the following. Your version numbers will differ, depending on the Kubernetes version this environment is running:
 ```bash
 COMPONENT                 NODE           CURRENT   TARGET
-kube-apiserver            controlplane   v1.37.3   v1.37.4
-kube-controller-manager   controlplane   v1.37.3   v1.37.4
-kube-scheduler            controlplane   v1.37.3   v1.37.4
-kube-proxy                               1.37.3    v1.37.4
+kube-apiserver            controlplane   v1.37.1   v1.37.4
+kube-controller-manager   controlplane   v1.37.1   v1.37.4
+kube-scheduler            controlplane   v1.37.1   v1.37.4
+kube-proxy                               1.37.1    v1.37.4
 CoreDNS                                  v1.14.6   v1.14.6
 etcd                      controlplane   3.7.0-0   3.7.0-0
 ```
