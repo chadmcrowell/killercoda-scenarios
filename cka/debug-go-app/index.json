@@ -7,17 +7,15 @@
         },
         "steps": [
             {
-                "title": "See if the Go App is Running",
+                "title": "Find the Cause",
                 "text": "step1.md",
-                "background": "background.sh"
+                "background": "background.sh",
+                "verify": "step1/verify.sh"
             },
             {
-                "title": "Debug The App",
-                "text": "step2.md"
-            },
-            {
-                "title": "Fix the Error",
-                "text": "step3.md"
+                "title": "Fix the App",
+                "text": "step2.md",
+                "verify": "step2/verify.sh"
             }
         ],
         "finish": {
