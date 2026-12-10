@@ -24,6 +24,10 @@ Each session is a throwaway cluster. Break it as much as you like; start the sce
 
 Not sure where to begin? The CKA and CKAD courses each open with a **playground**: an empty cluster with no instructions, for trying things out.
 
+### Reading the book?
+
+The scenarios in [`cka/`](cka) follow *Acing the Certified Kubernetes Administrator Exam*, available at [acingthecka.com](https://acingthecka.com). Read a chapter, then practice what it covers in the matching lab.
+
 ### Standalone scenarios
 
 | Scenario | Folder | What you do |
@@ -81,5 +85,6 @@ To add or change a scenario:
 
 ## More from KubeSkills
 
+- [*Acing the Certified Kubernetes Administrator Exam*](https://acingthecka.com): the book the `cka` scenarios follow
 - [KubeSkills community](https://community.kubeskills.com): ask questions and share your solutions
 - [All scenarios on Killercoda](https://killercoda.com/chadmcrowell)
